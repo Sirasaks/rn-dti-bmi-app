@@ -1,8 +1,12 @@
-import { Prompt_400Regular, Prompt_500Medium, Prompt_700Bold } from '@expo-google-fonts/prompt';
-import { useFonts } from 'expo-font';
+import {
+  Prompt_400Regular,
+  Prompt_500Medium,
+  Prompt_700Bold,
+} from "@expo-google-fonts/prompt";
+import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
 import "../global.css";
 
 SplashScreen.preventAutoHideAsync();
@@ -29,6 +33,7 @@ export default function RootLayout() {
       <Stack.Screen
         name="index"
         options={{
+          headerShown: false,
           headerTitleAlign: "center",
           headerStyle: { backgroundColor: "#F8FAFF" },
           headerTitleStyle: { color: "#0F172A" },
@@ -37,12 +42,16 @@ export default function RootLayout() {
       />
 
       <Stack.Screen
-        name="signin"
+        name="bmi"
         options={{
-          title: "Sign In",
+          title: "BMI Calculator",
           headerTitleAlign: "center",
-          headerStyle: { backgroundColor: "#F8FAFF" },
-          headerTitleStyle: { color: "#0F172A" },
+          headerStyle: { backgroundColor: "white" },
+          headerTitleStyle: {
+            fontSize: 20,
+            color: "#0F172A",
+            fontFamily: "Prompt_700Bold",
+          },
           headerTintColor: "#0F172A",
           headerBackButtonDisplayMode: "minimal",
         }}

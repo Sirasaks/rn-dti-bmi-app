@@ -1,28 +1,33 @@
-import { Button } from "@/components/ui/button";
-import { Text } from "@/components/ui/text";
 import { router } from "expo-router";
-import { View } from "react-native";
+import { useEffect } from "react";
+import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
+  //ใช้ useEffect เพื่อหน่วงเวลาหน้าจอ 3 วินาทีแล้วเปลี่ยนหน้า /bmi
+  useEffect(() => {
+    setTimeout(() => {
+      router.replace("/bmi");
+    }, 3000);
+  }, []);
+
   return (
+    <View className="flex-1 justify-center items-center bg-slate-400 ">
+      <Image
+        source={require("@/assets/images/body-mass-index.png")}
+        style={styles.imglogo}
+      />
+      <Text className="text-3xl font-bold text-white">BMI Calculator</Text>
+      <Text className="text-xl font-bold text-white mb-4">คำนวณ BMI</Text>
 
-    <View className="flex-1 items-center justify-center bg-white gap-5">
-      <Text className="text-xl font-bold ">
-        Welcome to SAU!
-      </Text>
-      <Text className="text-xl font-bold ">
-        ยินดีต้อนรับ
-      </Text>
-
-      <View className="gap-3 w-full px-10">
-        <Button onPress={() => router.push("/signin")} size="lg">
-          <Text className="text-white font-bold ">Login </Text>
-        </Button>
-        <Button onPress={() => router.push("/signup")} size="lg" variant="outline">
-          <Text className="font-bold">Sign Up</Text>
-        </Button>
-
-      </View>
+      <ActivityIndicator size="large" color="#fff" />
     </View>
   );
 }
+const styles = StyleSheet.create({
+  imglogo: { width: 100, height: 100, marginTop: 50 },
+  container: {
+    flex: 1,
+    alignItems: "center",
+    backgroundColor: "#64748B",
+  },
+});
